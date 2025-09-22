@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kharcha — Financial Wallet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- MAIN TRACKER APP -->
+  <div class="container" id="tracker">
+    <header>
+      <div>
+        <h1>Kharcha — Financial Wallet</h1>
+        <div class="sub">Simple money tracker — income, expenses, loans & quick summary</div>
+      </div>
+      <div class="mini-row">
+        <div class="sub">Local data only • Saves in your browser</div>
+      </div>
+    </header>
+
+    <aside class="card">
+      <h3>Summary</h3>
+      <p>
+        <strong>Cash in Hand (Set):</strong> Rs. 
+        <input type="number" id="cashInput" placeholder="0" style="width:100px;" />
+        <button id="setCash">Set</button>
+      </p>
+      <p><strong>Current Cash in Hand:</strong> Rs. <span id="cashInHand">0</span></p>      
+      <p><strong>Balance:</strong> Rs. <span id="balance">0</span></p>
+      <p><strong>Total Income:</strong> Rs. <span id="income">0</span></p>
+      <p><strong>Total Expenses:</strong> Rs. <span id="expense">0</span></p>
+      <p><strong>Total Loans:</strong> Rs. <span id="loan">0</span></p>
+    </aside>
+
+    <main>
+      <div class="card">
+        <h3>Add Transaction</h3>
+        <form id="transactionForm">
+          <input type="text" id="desc" placeholder="Description" required />
+          <input type="number" id="amount" placeholder="Amount (Rs)" required />
+
+          <select id="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+            <option value="loan">Loan</option>
+          </select>
+
+          <div class="category-wrap">
+            <select id="category"></select>
+            <button type="button" id="addCategoryBtn">+ Add</button>
+          </div>
+
+          <button type="submit" id="saveBtn">Add Transaction</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Transactions</h3>
+        <div class="filters">
+          <select id="filterType">
+            <option value="all">All</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+            <option value="loan">Loan</option>
+          </select>
+          <select id="filterCategory">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <ul id="transactionList"></ul>
+        <button id="clearAll">Clear All</button>
+      </div>
+    </main>
+
+    <footer>
+      Made with ♥ — Kharcha basic frontend. Data stored locally in your browser. <br>
+      <a href="#guide" class="scroll-link">↓ How it works</a>
+    </footer>
+  </div>
+
+  <!-- GUIDE SECTION -->
+  <section id="guide">
+    <div class="guide-wrap">
+      <h2>How to Use Kharcha</h2>
+      <p>Kharcha is a simple financial tracker to manage your daily income, expenses & loans. Everything is stored safely in your browser (local storage), no signup required.</p>
+
+      <h3>1. Add a Transaction</h3>
+      <p>Fill in description, amount, type (income, expense, or loan), choose a category, and save.</p>
+
+      <h3>2. Track Your Balance</h3>
+      <p>The balance, total income, total expenses and loans update automatically.</p>
+
+      <h3>3. Filter Transactions</h3>
+      <p>Use category and type filters to see only what you need.</p>
+
+      <h3>4. Edit or Delete</h3>
+      <p>You can edit or delete transactions anytime. Clear All will reset everything.</p>
+
+      <h3>5. Add Your Own Categories</h3>
+      <p>Click <b>+ Add</b> next to category dropdown to create custom categories like School, Gym, etc.</p>
+
+      <div style="margin-top:20px;">
+        <a href="#tracker" class="scroll-link">↑ Back to Tracker</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
